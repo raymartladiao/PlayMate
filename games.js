@@ -3,7 +3,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rnd=n=>Math.random()*n;
 function box(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
 function label(c,t,x,y,col='#F2F7FF',s=16){c.fillStyle=col;c.font=`700 ${s}px Chakra Petch,sans-serif`;c.textAlign='center';c.fillText(t,x,y)}
-const top=ps=>[...ps].sort((a,b)=>b.score-a.score)[0].name;
+const leader=ps=>[...ps].sort((a,b)=>b.score-a.score)[0].name;
 
 // Space Shooter and Battle Arena share movement and bullets
 function shooter(arena){return{
@@ -26,7 +26,7 @@ function shooter(arena){return{
   this.shots=this.shots.filter(s=>!s.dead&&s.x>0&&s.x<W&&s.y>0&&s.y<H);
   this.rocks=this.rocks.filter(r=>!r.dead&&r.y<H+20);
   if(arena){const a=ps.filter(p=>p.hp>0);if(a.length<2)return a[0]?.name||'Nobody'}
-  else{label(c,Math.ceil(60-this.t/60)+'s',W/2,30,'#D4AF37',26);if(this.t>=3600)return top(ps)}
+  else{label(c,Math.ceil(60-this.t/60)+'s',W/2,30,'#D4AF37',26);if(this.t>=3600)return leader(ps)}
  }}}
 
 const GAMES=[
@@ -49,7 +49,7 @@ const GAMES=[
      if(p.grow>0)p.grow--;else p.body.pop()}}
   box(c,this.food[0]*20+3,this.food[1]*20+3,14,14,'#FF0000');
   for(const p of ps)if(p.alive){p.body.forEach(([x,y])=>box(c,x*20+1,y*20+1,18,18,p.color));label(c,p.name,p.body[0][0]*20+10,p.body[0][1]*20-4)}
-  const a=ps.filter(p=>p.alive);if(a.length<2)return a[0]?.name||top(ps)}},
+  const a=ps.filter(p=>p.alive);if(a.length<2)return a[0]?.name||leader(ps)}},
 {name:'Racing Rush',min:2,max:8,help:'Hold A to accelerate, stick up and down to steer. Dodge the red oil.',
  init(ps){this.oil=Array.from({length:45},()=>({d:400+rnd(5500),y:30+rnd(480)}));ps.forEach((p,i)=>Object.assign(p,{d:0,v:0,y:50+i*62}))},
  step(ps,c){const lead=Math.max(...ps.map(p=>p.d)),cam=lead-700;
